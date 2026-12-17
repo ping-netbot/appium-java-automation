@@ -1,0 +1,13 @@
+# mvn test -Ddevice.name=Pixel_7_API_34 -Dappium.server.url=http://127.0.0.1:4723
+# captured 2026-12-17T17:22Z; full log trimmed to the verdict lines
+
+[ERROR] Tests run: 16, Failures: 8, Errors: 0, Skipped: 8, Time elapsed: 1.840 s <<< FAILURE! -- in TestSuite
+Could not start a new session. Possible causes are invalid address of the remote server or browser start-up failure. 
+Caused by: org.openqa.selenium.WebDriverException: Connection refused
+Caused by: java.net.ConnectException: Connection refused
+Could not start a new session. Possible causes are invalid address of the remote server or browser start-up failure. 
+Caused by: org.openqa.selenium.WebDriverException: Connection refused
+Caused by: java.net.ConnectException: Connection refused
+Could not start a new session. Possible causes are invalid address of the remote server or browser start-up failure. 
+Caused by: org.openqa.selenium.WebDriverException: Connection refused
+Caused by: java.net.ConnectException: Connection refused

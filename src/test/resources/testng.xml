@@ -1,0 +1,26 @@
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="Appium Android Suite" verbose="1" parallel="false">
+    <test name="Built-in app">
+        <classes>
+            <class name="com.amrelsherif.appium.tests.BuiltInAppTest"/>
+        </classes>
+    </test>
+    <test name="APK">
+        <classes>
+            <class name="com.amrelsherif.appium.tests.ApkTest"/>
+        </classes>
+    </test>
+    <test name="Gestures">
+        <classes>
+            <class name="com.amrelsherif.appium.tests.gestures.TapTest"/>
+            <class name="com.amrelsherif.appium.tests.gestures.ScrollTest"/>
+            <class name="com.amrelsherif.appium.tests.gestures.SlideTest"/>
+            <class name="com.amrelsherif.appium.tests.gestures.DragAndDropTest"/>
+        </classes>
+    </test>
+    <test name="Chrome web">
+        <classes>
+            <class name="com.amrelsherif.appium.tests.web.ChromeWebTest"/>
+        </classes>
+    </test>
+</suite>

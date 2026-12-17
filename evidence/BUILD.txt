@@ -1,0 +1,7 @@
+# Real Maven output, 2026-12-17T17:22:03Z
+# java: openjdk version "11.0.30" 2026-01-20
+# maven: Apache Maven 3.9.11 (3e54c93a704957b63ee3494413a2b544fd3d825b)
+
+[INFO] Compiling 13 source files with javac [debug target 11] to target/test-classes
+[INFO] BUILD SUCCESS
+[INFO] Total time:  2.973 s

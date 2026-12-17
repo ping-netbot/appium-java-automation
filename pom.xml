@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+
+  <groupId>com.amrelsherif</groupId>
+  <artifactId>appium-java-framework</artifactId>
+  <version>1.0.0</version>
+  <packaging>jar</packaging>
+  <name>Appium Java Automation Framework</name>
+  <description>Android automation with Appium and the Java client: built-in app, APK, real device, four gestures, Chrome web test.</description>
+
+  <properties>
+    <maven.compiler.source>11</maven.compiler.source>
+    <maven.compiler.target>11</maven.compiler.target>
+    <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+    <appium.java.client.version>9.2.2</appium.java.client.version>
+    <testng.version>7.10.2</testng.version>
+    <slf4j.version>2.0.13</slf4j.version>
+    <appium.server.url>http://127.0.0.1:4723</appium.server.url>
+    <device.name>Pixel_7_API_34</device.name>
+  </properties>
+
+  <dependencyManagement>
+    <dependencies>
+      <!-- java-client 9.2.2 is built against Selenium 4.25.x; pinning the BOM stops Maven
+           resolving a newer selenium-api that no longer carries the interfaces java-client needs. -->
+      <dependency>
+        <groupId>org.seleniumhq.selenium</groupId>
+        <artifactId>selenium-bom</artifactId>
+        <version>4.25.0</version>
+        <type>pom</type>
+        <scope>import</scope>
+      </dependency>
+    </dependencies>
+  </dependencyManagement>
+
+  <dependencies>
+    <dependency>
+      <groupId>io.appium</groupId>
+      <artifactId>java-client</artifactId>
+      <version>${appium.java.client.version}</version>
+    </dependency>
+    <dependency>
+      <groupId>org.testng</groupId>
+      <artifactId>testng</artifactId>
+      <version>${testng.version}</version>
+      <scope>test</scope>
+    </dependency>
+    <dependency>
+      <groupId>org.slf4j</groupId>
+      <artifactId>slf4j-simple</artifactId>
+      <version>${slf4j.version}</version>
+      <scope>test</scope>
+    </dependency>
+  </dependencies>
+
+  <build>
+    <plugins>
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-surefire-plugin</artifactId>
+        <version>3.2.5</version>
+        <configuration>
+          <suiteXmlFiles>
+            <suiteXmlFile>src/test/resources/testng.xml</suiteXmlFile>
+          </suiteXmlFiles>
+          <systemPropertyVariables>
+            <appium.server.url>${appium.server.url}</appium.server.url>
+            <device.name>${device.name}</device.name>
+          </systemPropertyVariables>
+        </configuration>
+      </plugin>
+    </plugins>
+  </build>
+
+  <profiles>
+    <!-- mvn test -Pemulator -Ddevice.name=Pixel_7_API_34 -->
+    <profile>
+      <id>emulator</id>
+      <properties>
+        <device.name>Pixel_7_API_34</device.name>
+      </properties>
+    </profile>
+    <!-- mvn test -Preal-device -Ddevice.name=R58M123456A -->
+    <profile>
+      <id>real-device</id>
+      <properties>
+        <device.name>R58M123456A</device.name>
+      </properties>
+    </profile>
+  </profiles>
+</project>
